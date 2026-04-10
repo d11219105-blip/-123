@@ -3,7 +3,7 @@ import random
 
 def play_game():
     """Play a single round of the number guessing game."""
-    secret = random.randint(1, 100)
+    target = random.randint(1, 100)
     max_attempts = 10
     attempts = 0
 
@@ -29,18 +29,18 @@ def play_game():
 
         attempts += 1
 
-        if guess < secret:
+        if guess < target:
             print("📉 太低了！/ Too low!\n")
-        elif guess > secret:
+        elif guess > target:
             print("📈 太高了！/ Too high!\n")
         else:
-            print(f"\n🎉 恭喜！你猜對了！答案就是 {secret}！")
-            print(f"🎉 Correct! The number was {secret}!")
+            print(f"\n🎉 恭喜！你猜對了！答案就是 {target}！")
+            print(f"🎉 Correct! The number was {target}!")
             print(f"你用了 {attempts} 次猜出來 / You guessed it in {attempts} attempt(s)!")
             return True, attempts
 
-    print(f"\n😞 很遺憾，次數用完了！正確答案是 {secret}。")
-    print(f"😞 Out of attempts! The correct number was {secret}.")
+    print(f"\n😞 很遺憾，次數用完了！正確答案是 {target}。")
+    print(f"😞 Out of attempts! The correct number was {target}.")
     return False, max_attempts
 
 
